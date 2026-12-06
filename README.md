@@ -27,9 +27,11 @@ Personal engineering portfolio showcasing selected work across web, mobile and A
 
 ## Selected work
 
-The portfolio presents four projects without exposing private product source:
+The portfolio presents selected work, with public source linked where available:
 
 - **Dfriend** — production EdTech platform with real users, role-aware workflows, asynchronous exercise processing and realtime delivery.
+- **Bình Lợi Tourism Platform** — production tourism platform with visitor-facing interfaces and staff workflows.
+- **Costume Rental Studio** — deployed full-stack rental demo with a storefront, staff workspace, and public repository.
 - **MediCare** — mobile family-health product with medication, vaccination, appointments, realtime care and controlled AI/OCR workflows.
 - **Agentic Coding Agent** — private coding-agent project using repository RAG, typed planning, controlled tools and evidence-grounded reporting.
 - **SmartSaving** — deployed full-stack financial-management demo with role-based workflows and Spring Boot services.

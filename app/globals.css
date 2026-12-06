@@ -1245,6 +1245,25 @@ button.tag.active {
   gap: 13px;
 }
 
+.project-link-list,
+.resume-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 13px;
+}
+
+.project-contribution {
+  margin: 9px 0 13px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.project-contribution strong {
+  color: var(--text);
+}
+
 .project-actions .project-open,
 .project-actions .project-private {
   margin-top: 0;
@@ -1919,6 +1938,17 @@ button.tag.active {
   color: var(--text);
   font-family: var(--font-geist-mono), monospace;
   font-size: 10px;
+}
+
+.resume-project-links {
+  margin-top: 10px;
+}
+
+.resume-project-links a {
+  color: var(--text);
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .resume-tag-list {

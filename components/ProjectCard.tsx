@@ -35,6 +35,27 @@ function ProjectSystemPreview({ title, nodes }: { title: string; nodes: string[]
   );
 }
 
+function ProjectLinks({ project, modal = false }: { project: ProjectCardData; modal?: boolean }) {
+  if (!project.link && !project.repository) {
+    return <span className="project-private">{modal ? "Private case study / details available on request" : "Private / details on request"}</span>;
+  }
+
+  return (
+    <div className="project-link-list">
+      {project.link ? (
+        <a className="project-open" href={project.link} target="_blank" rel="noreferrer">
+          {project.linkLabel ?? "Open project"} <ExternalLink size={13} />
+        </a>
+      ) : null}
+      {project.repository ? (
+        <a className="project-open" href={project.repository} target="_blank" rel="noreferrer">
+          GitHub repository <ExternalLink size={13} />
+        </a>
+      ) : null}
+    </div>
+  );
+}
+
 export function ProjectCard({ project, activeSkill, onSkillSelect }: { project: ProjectCardData; activeSkill?: string | null; onSkillSelect?: (skill: string) => void }) {
   const [isOpen, setIsOpen] = useState(false);
   const [previewMode, setPreviewMode] = useState<"ui" | "system">("ui");
@@ -106,65 +127,66 @@ export function ProjectCard({ project, activeSkill, onSkillSelect }: { project: 
       >
         <button className="project-card-hit-area" ref={cardTriggerRef} type="button" aria-label={`Open ${project.title} case study`} onClick={openModal} />
         <div className="project-preview">
-          <div className="preview-tabs" role="tablist" aria-label={`${project.title} preview modes`}>
-            <button
-              id={`project-${project.number}-ui-tab`}
-              ref={uiTabRef}
-              className={`preview-tab ${previewMode === "ui" ? "active" : ""}`}
-              type="button"
-              role="tab"
-              aria-selected={previewMode === "ui"}
-              aria-controls={`project-${project.number}-ui-panel`}
-              tabIndex={previewTabFocus === "ui" ? 0 : -1}
-              onFocus={() => setPreviewTabFocus("ui")}
-              onKeyDown={(event) => handlePreviewKeyDown(event, "ui")}
-              onClick={() => setPreviewMode("ui")}
-            >
-              UI PREVIEW
-            </button>
-            <button
-              id={`project-${project.number}-system-tab`}
-              ref={systemTabRef}
-              className={`preview-tab ${previewMode === "system" ? "active" : ""}`}
-              type="button"
-              role="tab"
-              aria-selected={previewMode === "system"}
-              aria-controls={`project-${project.number}-system-panel`}
-              tabIndex={previewTabFocus === "system" ? 0 : -1}
-              onFocus={() => setPreviewTabFocus("system")}
-              onKeyDown={(event) => handlePreviewKeyDown(event, "system")}
-              onClick={() => setPreviewMode("system")}
-            >
-              SYSTEM / ARCHITECTURE
-            </button>
-          </div>
-          {previewMode === "ui" ? (
-            <div id={`project-${project.number}-ui-panel`} role="tabpanel" aria-labelledby={`project-${project.number}-ui-tab`} tabIndex={0}>
-              <ProjectImageSlot title={project.title} image={project.image} />
-            </div>
+          {project.image ? (
+            <>
+              <div className="preview-tabs" role="tablist" aria-label={`${project.title} preview modes`}>
+                <button
+                  id={`project-${project.number}-ui-tab`}
+                  ref={uiTabRef}
+                  className={`preview-tab ${previewMode === "ui" ? "active" : ""}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={previewMode === "ui"}
+                  aria-controls={`project-${project.number}-ui-panel`}
+                  tabIndex={previewTabFocus === "ui" ? 0 : -1}
+                  onFocus={() => setPreviewTabFocus("ui")}
+                  onKeyDown={(event) => handlePreviewKeyDown(event, "ui")}
+                  onClick={() => setPreviewMode("ui")}
+                >
+                  UI PREVIEW
+                </button>
+                <button
+                  id={`project-${project.number}-system-tab`}
+                  ref={systemTabRef}
+                  className={`preview-tab ${previewMode === "system" ? "active" : ""}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={previewMode === "system"}
+                  aria-controls={`project-${project.number}-system-panel`}
+                  tabIndex={previewTabFocus === "system" ? 0 : -1}
+                  onFocus={() => setPreviewTabFocus("system")}
+                  onKeyDown={(event) => handlePreviewKeyDown(event, "system")}
+                  onClick={() => setPreviewMode("system")}
+                >
+                  SYSTEM / ARCHITECTURE
+                </button>
+              </div>
+              {previewMode === "ui" ? (
+                <div id={`project-${project.number}-ui-panel`} role="tabpanel" aria-labelledby={`project-${project.number}-ui-tab`} tabIndex={0}>
+                  <ProjectImageSlot title={project.title} image={project.image} />
+                </div>
+              ) : (
+                <div id={`project-${project.number}-system-panel`} role="tabpanel" aria-labelledby={`project-${project.number}-system-tab`} tabIndex={0}>
+                  <ProjectSystemPreview title={project.title} nodes={project.nodes} />
+                </div>
+              )}
+            </>
           ) : (
-            <div id={`project-${project.number}-system-panel`} role="tabpanel" aria-labelledby={`project-${project.number}-system-tab`} tabIndex={0}>
-              <ProjectSystemPreview title={project.title} nodes={project.nodes} />
-            </div>
+            <ProjectSystemPreview title={project.title} nodes={project.nodes} />
           )}
         </div>
         <div className="project-copy">
           <div className="project-kicker">{project.number} / {project.kicker}</div>
           <h3 className="project-title">{project.title}</h3>
           <p className="project-description">{project.description}</p>
+          {project.contribution ? <p className="project-contribution"><strong>My role:</strong> {project.contribution}</p> : null}
           <div className="tag-list">
             {project.tags.slice(0, 6).map((tag) => <TechBadge tag={tag} key={tag} active={activeSkill === tag} onClick={onSkillSelect ? () => onSkillSelect(tag) : undefined} />)}
             {project.tags.length > 6 ? <span className="tag tag-more">+{project.tags.length - 6} more</span> : null}
           </div>
           <div className="project-actions">
             <span className="project-card-hint">Click card to inspect <ChevronRight size={13} /></span>
-            {project.link ? (
-              <a className="project-open" href={project.link} target="_blank" rel="noreferrer">
-                {project.linkLabel ?? "Open public repository"} <ExternalLink size={13} />
-              </a>
-            ) : (
-              <span className="project-private">Private / details on request</span>
-            )}
+            <ProjectLinks project={project} />
           </div>
         </div>
       </article>
@@ -192,13 +214,14 @@ export function ProjectCard({ project, activeSkill, onSkillSelect }: { project: 
               </button>
             </div>
             <div className="modal-content">
-              <ProjectImageSlot title={project.title} image={project.image} modal />
+              {project.image ? <ProjectImageSlot title={project.title} image={project.image} modal /> : null}
               <div className="modal-kicker">{project.number} / {project.kicker}</div>
               <h2 id={`project-modal-title-${project.number}`}>{project.title}</h2>
               <p className="modal-description" id={`project-modal-description-${project.number}`}>{project.description}</p>
+              {project.contribution ? <p className="project-contribution"><strong>My role:</strong> {project.contribution}</p> : null}
               <div className="project-meta modal-meta" aria-label={`${project.title} project details`}>
                 <div><span>role</span><strong>{project.role}</strong></div>
-                <div><span>period</span><strong>{project.period}</strong></div>
+                {project.period ? <div><span>period</span><strong>{project.period}</strong></div> : null}
                 <div><span>outcome</span><strong>{project.outcome}</strong></div>
               </div>
 
@@ -249,13 +272,7 @@ export function ProjectCard({ project, activeSkill, onSkillSelect }: { project: 
 
               <div className="modal-footer">
                 <span className="modal-proof">Scope shown is intentionally concise.</span>
-                {project.link ? (
-                  <a className="project-open" href={project.link} target="_blank" rel="noreferrer">
-                    {project.linkLabel ?? "Open project"} <ExternalLink size={13} />
-                  </a>
-                ) : (
-                  <span className="project-private">Private case study / details available on request</span>
-                )}
+                <ProjectLinks project={project} modal />
               </div>
             </div>
           </section>

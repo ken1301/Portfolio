@@ -10,7 +10,8 @@ export type ProjectCardData = {
   kicker: string;
   description: string;
   role: string;
-  period: string;
+  period?: string;
+  contribution?: string;
   outcome: string;
   tags: string[];
   nodes: string[];
@@ -20,11 +21,12 @@ export type ProjectCardData = {
   image?: { src: string; alt: string; objectPosition?: string };
   link?: string;
   linkLabel?: string;
+  repository?: string;
 };
 
 const projectList = [
   {
-    number: "02",
+    number: "04",
     title: "MediCare",
     kicker: "IN DEVELOPMENT / FAMILY HEALTH PRODUCT",
     description:
@@ -63,8 +65,9 @@ const projectList = [
     description:
       "A production EdTech platform with dedicated student and teacher experiences, class management, metrics, exercise uploads, AI analysis and streamed progress updates.",
     role: "Full-stack developer",
-    period: "Feb 2026 — ongoing",
-    outcome: "Live with real users while the product and its AI-assisted learning workflow continue to evolve.",
+    period: "Feb–Oct 2026",
+    contribution: "Designed frontend and backend components for student and teacher workflows, including exercise uploads and real-time progress updates.",
+    outcome: "The product remains live; my involvement concluded in October 2026.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "NestJS", "Prisma", "PostgreSQL", "MongoDB", "Redis", "BullMQ", "FastAPI", "Socket.IO", "SSE", "OpenAI / Groq", "Docker"],
     nodes: ["STUDENT", "TEACHER", "AI PIPELINE", "EVENTS"],
     flow: [
@@ -89,11 +92,72 @@ const projectList = [
     },
     visualPriority: "featured",
     image: { src: "/images/projects/dfriend-learning-v2.png", alt: "Dfriend AI-assisted learning product preview", objectPosition: "center" },
-    link: "https://www.dfriend.online/vi",
+    link: "https://www.dfriend.online/",
     linkLabel: "Visit live product",
   },
   {
-    number: "04",
+    number: "02",
+    title: "Bình Lợi Tourism Platform",
+    kicker: "LIVE / TOURISM PLATFORM",
+    description: "A live tourism platform serving visitors and local staff.",
+    role: "Full-stack developer",
+    contribution: "Designed and built core frontend and backend components from the ground up, connecting visitor-facing interfaces to support, feedback and workshop booking workflows for local staff.",
+    outcome: "Live production platform used by visitors and staff.",
+    tags: ["JavaScript", "Node.js", "REST APIs"],
+    nodes: ["VISITORS", "WEB UI", "SERVICES", "STAFF"],
+    flow: [
+      { label: "01 / visitor interface", detail: "Visitors use the site to explore local tourism and workshop offerings." },
+      { label: "02 / service requests", detail: "Frontend forms and chat connect visitors to backend services for support, feedback and booking changes." },
+      { label: "03 / staff workflows", detail: "Local staff receive context and can follow up on requests." },
+    ],
+    caseStudy: {
+      challenge: "Connect a public tourism experience to the operational workflows local staff use to support visitors.",
+      decisions: [
+        "Build visitor-facing interfaces and the service integration together.",
+        "Connect support chat, feedback and workshop booking changes to staff workflows.",
+        "Keep the handoff to staff explicit where a visitor needs follow-up.",
+      ],
+      tradeoffs: [
+        "Keep the visitor experience simple while preserving enough context for staff to act.",
+      ],
+    },
+    visualPriority: "featured",
+    link: "https://dulichbinhloi.com/",
+    linkLabel: "Visit live product",
+  },
+  {
+    number: "03",
+    title: "Costume Rental Studio",
+    kicker: "DEPLOYED DEMO / RENTAL MANAGEMENT",
+    description: "A full-stack costume rental management demo with a customer storefront and a staff workspace.",
+    role: "Full-stack developer",
+    contribution: "Designed and built the frontend and backend from the ground up, including the interfaces, APIs and data models for catalog browsing, availability, bookings, deposits and inventory management.",
+    outcome: "Completed as a deployed demo; the public repository is available if the demo is offline.",
+    tags: ["React", "TypeScript", "PostgreSQL", "Prisma"],
+    nodes: ["STOREFRONT", "RENTAL API", "INVENTORY", "STAFF"],
+    flow: [
+      { label: "01 / storefront", detail: "Customers browse the catalog and check availability before booking." },
+      { label: "02 / rental workflow", detail: "Backend services coordinate booking requests and deposits." },
+      { label: "03 / staff workspace", detail: "Staff manage inventory and follow rentals through the operational workflow." },
+    ],
+    caseStudy: {
+      challenge: "Support both a customer storefront and the staff work required to manage physical costume rentals.",
+      decisions: [
+        "Design customer and staff workflows around the same rental domain.",
+        "Keep booking, availability and inventory connected through the API and data model.",
+        "Build a deployed demo with a public source repository for review.",
+      ],
+      tradeoffs: [
+        "Keep the storefront focused on booking while exposing operational detail in the staff workspace.",
+      ],
+    },
+    visualPriority: "compact",
+    link: "https://studio.bincrydev.id.vn/",
+    linkLabel: "Open demo",
+    repository: "https://github.com/BinCry/Costume-Rental-Studio",
+  },
+  {
+    number: "06",
     title: "SmartSaving",
     kicker: "DEPLOYED DEMO / FINANCIAL MANAGEMENT",
     description:
@@ -127,7 +191,7 @@ const projectList = [
     linkLabel: "Open deployed demo",
   },
   {
-    number: "03",
+    number: "05",
     title: "Agentic Coding Agent",
     kicker: "PRIVATE / AGENTIC CODING",
     description:

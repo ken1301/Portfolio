@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Tuấn Kiệt Đỗ Lê — Full-stack Developer Intern";
+export const alt = "Tuấn Kiệt Đỗ Lê — Full-Stack Portfolio";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -26,7 +26,7 @@ export default function Image() {
             Building maintainable systems.
           </div>
           <div style={{ display: "flex", color: "#b1a8ad", fontSize: 28 }}>
-            Full-stack Developer Intern | Web, Mobile &amp; AI Systems
+            Software Engineering Student at UIT | Seeking Full-Stack Internships
           </div>
         </div>
         <div style={{ display: "flex", color: "#ff2b61", fontSize: 20, letterSpacing: 3 }}>

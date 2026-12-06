@@ -1,3 +1,4 @@
+import { linkedinUrl } from "@/lib/site";
 import {
   ArrowUpRight,
   ExternalLink,
@@ -42,14 +43,14 @@ export default function Home() {
           <div>
             <div className="eyebrow">
               <span className="status-dot" aria-hidden="true" />
-              CURRENTLY SHIPPING
+              OPEN TO INTERNSHIPS
             </div>
-            <p className="hero-role">Full-stack Developer Intern | Web, Mobile &amp; AI Systems</p>
+            <p className="hero-role">Software Engineering Student at UIT | Seeking Full-Stack Internships</p>
             <h1 id="hero-title">
               Building maintainable web systems <span>&amp;</span> responsive interfaces.
             </h1>
             <p className="hero-copy">
-              Full-stack developer intern working across web, mobile and AI-assisted workflows—turning dense requirements into secure, clear and dependable products.
+              I design and build full-stack web applications, from user interfaces to the APIs and data workflows behind them.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">
@@ -107,10 +108,10 @@ export default function Home() {
                 <span className="terminal-dots" aria-hidden="true"><i /><i /><i /></span>
               </div>
               <div className="terminal-body">
-                <div className="terminal-line"><strong>currently_shipping</strong></div>
+                <div className="terminal-line"><strong>selected_work</strong></div>
                 <div className="terminal-line">&gt; dfriend / production edtech</div>
-                <div className="terminal-line">&gt; medicare / mobile health system</div>
-                <div className="terminal-line">&gt; coding agent / repository RAG + controlled tools</div>
+                <div className="terminal-line">&gt; bình lợi / live tourism platform</div>
+                <div className="terminal-line">&gt; costume rental studio / deployed demo</div>
                 <div className="terminal-separator">────────────────────</div>
                 <div className="terminal-line"><strong>working_style</strong></div>
                 <div className="terminal-line">&gt; product flows / service boundaries / controlled AI</div>
@@ -164,7 +165,7 @@ export default function Home() {
               <a className="contact-link" href="https://github.com/ken1301" target="_blank" rel="noreferrer">
                 <span><Github size={14} /> GitHub / selected code</span><ExternalLink size={13} />
               </a>
-              <a className="contact-link" href="https://www.linkedin.com/in/tu%E1%BA%A5n-ki%E1%BB%87t-%C4%91%E1%BB%97-l%C3%AA-6a3674418/" target="_blank" rel="noreferrer">
+              <a className="contact-link" href={linkedinUrl} target="_blank" rel="noreferrer">
                 <span><Linkedin size={14} /> LinkedIn / professional profile</span><ExternalLink size={13} />
               </a>
               <a className="contact-link" href="mailto:doletuankiet06@gmail.com">

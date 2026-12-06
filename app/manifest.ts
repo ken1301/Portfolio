@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Tuấn Kiệt Đỗ Lê — Full-stack Developer Intern",
+    name: "Tuấn Kiệt Đỗ Lê — Full-Stack Portfolio",
     short_name: "Tuấn Kiệt",
     description: "Selected product systems, interfaces and engineering work by Tuấn Kiệt Đỗ Lê.",
     start_url: "/",
