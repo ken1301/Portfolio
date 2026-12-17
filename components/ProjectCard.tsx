@@ -3,6 +3,7 @@
 import { ChevronRight, ExternalLink, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { createPortal } from "react-dom";
 import { TechBadge } from "@/components/TechBadge";
 import type { ProjectCardData } from "@/lib/projects";
 
@@ -35,10 +36,8 @@ function ProjectSystemPreview({ title, nodes }: { title: string; nodes: string[]
   );
 }
 
-function ProjectLinks({ project, modal = false }: { project: ProjectCardData; modal?: boolean }) {
-  if (!project.link && !project.repository) {
-    return <span className="project-private">{modal ? "Private case study / details available on request" : "Private / details on request"}</span>;
-  }
+function ProjectLinks({ project }: { project: ProjectCardData }) {
+  if (!project.link && !project.repository) return null;
 
   return (
     <div className="project-link-list">
@@ -49,7 +48,7 @@ function ProjectLinks({ project, modal = false }: { project: ProjectCardData; mo
       ) : null}
       {project.repository ? (
         <a className="project-open" href={project.repository} target="_blank" rel="noreferrer">
-          GitHub repository <ExternalLink size={13} />
+          View repo <ExternalLink size={13} />
         </a>
       ) : null}
     </div>
@@ -191,7 +190,7 @@ export function ProjectCard({ project, activeSkill, onSkillSelect }: { project: 
         </div>
       </article>
 
-      {isOpen ? (
+      {isOpen ? createPortal(
         <div
           className="project-modal-backdrop"
           role="presentation"
@@ -272,11 +271,12 @@ export function ProjectCard({ project, activeSkill, onSkillSelect }: { project: 
 
               <div className="modal-footer">
                 <span className="modal-proof">Scope shown is intentionally concise.</span>
-                <ProjectLinks project={project} modal />
+                <ProjectLinks project={project} />
               </div>
             </div>
           </section>
-        </div>
+        </div>,
+        document.body,
       ) : null}
     </>
   );

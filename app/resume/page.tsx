@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { projects } from "@/lib/projects";
+import { projects, type ProjectCardData } from "@/lib/projects";
 import { linkedinUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -11,10 +11,40 @@ export const metadata: Metadata = {
 
 const skillGroups = [
   { label: "Languages", skills: "TypeScript · JavaScript · Java" },
-  { label: "Product UI", skills: "Next.js · React · React Native · Tailwind CSS" },
-  { label: "API & Services", skills: "Node.js · NestJS · Spring Boot · REST APIs" },
-  { label: "Data & Delivery", skills: "PostgreSQL · Prisma · Redis · Docker · GitHub Actions" },
+  { label: "Frontend", skills: "React · Next.js · React Native" },
+  { label: "Backend & Data", skills: "Node.js · NestJS · Spring Boot · REST APIs · PostgreSQL · Prisma · Redis" },
+  { label: "Testing & Tooling", skills: "Vitest · Playwright · Git · Docker · GitHub Actions" },
+  { label: "Spoken languages", skills: "Vietnamese (native) · English (intermediate)" },
 ];
+
+const resumeExcludedTechnologies = /\b(?:python|express(?:js)?)\b/i;
+const resumeProjectCount = 4;
+
+function ResumeProject({ project }: { project: ProjectCardData }) {
+  const tags = project.tags.filter((tag) => !resumeExcludedTechnologies.test(tag)).slice(0, 8);
+
+  return (
+    <article className="resume-project">
+      <div className="resume-project-index">{project.number}</div>
+      <div>
+        <div className="resume-project-meta">{project.period ? `${project.period} / ` : ""}{project.role}</div>
+        <h3>{project.title}</h3>
+        <p>{project.description}</p>
+        {project.contribution ? <p className="resume-outcome"><strong>My role:</strong> {project.contribution}</p> : null}
+        <p className="resume-outcome">{project.outcome}</p>
+        {project.link || project.repository ? (
+          <div className="resume-project-links">
+            {project.link ? <a href={project.link} target="_blank" rel="noreferrer">{project.linkLabel ?? "Open project"} ↗</a> : null}
+            {project.repository ? <a href={project.repository} target="_blank" rel="noreferrer">View repo ↗</a> : null}
+          </div>
+        ) : null}
+        <div className="resume-tag-list">
+          {tags.map((tag) => <span key={tag}>{tag}</span>)}
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export default function ResumePage() {
   return (
@@ -26,11 +56,11 @@ export default function ResumePage() {
         </div>
 
         <header className="resume-header">
-          <p className="resume-kicker">SEEKING FULL-STACK INTERNSHIPS</p>
+          <p className="resume-kicker">FULL-STACK SOFTWARE ENGINEERING INTERN</p>
           <h1>Tuấn Kiệt Đỗ Lê</h1>
-          <p className="resume-role">Software Engineering Student at UIT</p>
+          <p className="resume-role">University of Information Technology (UIT), VNU-HCM</p>
           <p className="resume-summary">
-            I design and build frontend and backend components for web applications. Based in Ho Chi Minh City, Vietnam.
+            Bachelor of Engineering in Software Engineering, expected April 2027. Based in Ho Chi Minh City, Vietnam.
           </p>
           <div className="resume-links" aria-label="Professional links">
             <a href="mailto:doletuankiet06@gmail.com">doletuankiet06@gmail.com</a>
@@ -42,29 +72,11 @@ export default function ResumePage() {
         <section className="resume-section" aria-labelledby="resume-projects-title">
           <div className="resume-section-heading">
             <span>01 / SELECTED EXPERIENCE</span>
-            <h2 id="resume-projects-title">Product systems I have worked on</h2>
+            <h2 id="resume-projects-title">Project experience</h2>
           </div>
           <div className="resume-projects">
-            {projects.map((project) => (
-              <article className="resume-project" key={project.number}>
-                <div className="resume-project-index">{project.number}</div>
-                <div>
-                  <div className="resume-project-meta">{project.period ? `${project.period} / ` : ""}{project.role}</div>
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                  {project.contribution ? <p className="resume-outcome"><strong>My role:</strong> {project.contribution}</p> : null}
-                  <p className="resume-outcome">{project.outcome}</p>
-                  {project.link || project.repository ? (
-                    <div className="resume-project-links">
-                      {project.link ? <a href={project.link} target="_blank" rel="noreferrer">{project.linkLabel ?? "Open project"} ↗</a> : null}
-                      {project.repository ? <a href={project.repository} target="_blank" rel="noreferrer">GitHub repository ↗</a> : null}
-                    </div>
-                  ) : null}
-                  <div className="resume-tag-list">
-                    {project.tags.slice(0, 8).map((tag) => <span key={tag}>{tag}</span>)}
-                  </div>
-                </div>
-              </article>
+            {projects.slice(0, resumeProjectCount).map((project) => (
+              <ResumeProject project={project} key={project.number} />
             ))}
           </div>
         </section>
@@ -72,7 +84,7 @@ export default function ResumePage() {
         <section className="resume-section" aria-labelledby="resume-skills-title">
           <div className="resume-section-heading">
             <span>02 / TECHNICAL PROFILE</span>
-            <h2 id="resume-skills-title">A practical, typed stack</h2>
+            <h2 id="resume-skills-title">Skills</h2>
           </div>
           <div className="resume-skills">
             {skillGroups.map((group) => (
@@ -81,6 +93,26 @@ export default function ResumePage() {
                 <strong>{group.skills}</strong>
               </div>
             ))}
+          </div>
+        </section>
+
+        <section className="resume-section" aria-labelledby="resume-other-title">
+          <div className="resume-section-heading">
+            <span>03 / ADDITIONAL PROJECTS</span>
+            <h2 id="resume-other-title">Other work</h2>
+          </div>
+          <div className="resume-projects">
+            {projects.slice(resumeProjectCount).map((project) => (
+              <ResumeProject project={project} key={project.number} />
+            ))}
+            <article className="resume-project">
+              <div className="resume-project-index">07</div>
+              <div>
+                <div className="resume-project-meta">Team classroom demo</div>
+                <h3>Airline Ticket Sales Management</h3>
+                <p>Airline ticket sales coursework built with Next.js, Spring Boot and PostgreSQL. The team’s CI/CD workflow publishes images from GitHub Actions to Docker Hub and deploys through Coolify.</p>
+              </div>
+            </article>
           </div>
         </section>
 

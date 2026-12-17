@@ -45,12 +45,12 @@ export default function Home() {
               <span className="status-dot" aria-hidden="true" />
               OPEN TO INTERNSHIPS
             </div>
-            <p className="hero-role">Software Engineering Student at UIT | Seeking Full-Stack Internships</p>
+            <p className="hero-role">Full-stack Software Engineering Intern</p>
             <h1 id="hero-title">
               Building maintainable web systems <span>&amp;</span> responsive interfaces.
             </h1>
             <p className="hero-copy">
-              I design and build full-stack web applications, from user interfaces to the APIs and data workflows behind them.
+              I’m a Software Engineering student at UIT. I design and build product interfaces, APIs and the data workflows behind them.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">
@@ -109,9 +109,9 @@ export default function Home() {
               </div>
               <div className="terminal-body">
                 <div className="terminal-line"><strong>selected_work</strong></div>
-                <div className="terminal-line">&gt; dfriend / production edtech</div>
+                <div className="terminal-line">&gt; dfriend / early EdTech build</div>
                 <div className="terminal-line">&gt; bình lợi / live tourism platform</div>
-                <div className="terminal-line">&gt; costume rental studio / deployed demo</div>
+                <div className="terminal-line">&gt; costume rental studio / hosted demo</div>
                 <div className="terminal-separator">────────────────────</div>
                 <div className="terminal-line"><strong>working_style</strong></div>
                 <div className="terminal-line">&gt; product flows / service boundaries / controlled AI</div>

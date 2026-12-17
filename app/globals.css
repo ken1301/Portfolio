@@ -639,12 +639,14 @@ button {
 }
 
 .project-card-motion:nth-child(1),
-.project-card-motion:nth-child(4) {
+.project-card-motion:nth-child(4),
+.project-card-motion:nth-child(5) {
   grid-column: span 7;
 }
 
 .project-card-motion:nth-child(2),
-.project-card-motion:nth-child(3) {
+.project-card-motion:nth-child(3),
+.project-card-motion:nth-child(6) {
   grid-column: span 5;
 }
 
@@ -2018,7 +2020,9 @@ button.tag.active {
   .project-card-motion:nth-child(1),
   .project-card-motion:nth-child(2),
   .project-card-motion:nth-child(3),
-  .project-card-motion:nth-child(4) {
+  .project-card-motion:nth-child(4),
+  .project-card-motion:nth-child(5),
+  .project-card-motion:nth-child(6) {
     grid-column: auto;
   }
 
@@ -2157,7 +2161,9 @@ button.tag.active {
   .project-card-motion:nth-child(1),
   .project-card-motion:nth-child(2),
   .project-card-motion:nth-child(3),
-  .project-card-motion:nth-child(4) {
+  .project-card-motion:nth-child(4),
+  .project-card-motion:nth-child(5),
+  .project-card-motion:nth-child(6) {
     grid-column: auto;
   }
 

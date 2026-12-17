@@ -95,7 +95,7 @@ export function InteractivePortfolio({ projects }: { projects: ProjectCardData[]
           label="SELECTED WORK"
           title="Featured systems, explained without the fluff."
           titleId="projects-title"
-          intro="A case-study-first view of the decisions behind the interface."
+          intro="The problem each team tackled, what I built, and where you can see the work."
         />
 
         <motion.div
